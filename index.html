@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreeRec — free screen recorder</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="logo">●</span> FreeRec <small>free screen recorder · no watermark · no time limit · 100% local</small></div>
+    </header>
+
+    <main>
+      <!-- Setup -->
+      <section id="setup" class="panel">
+        <h2>New recording</h2>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="mode" value="screen+cam" checked /><span>🖥 + 🙂<b>Screen &amp; camera</b></span></label>
+          <label class="mode"><input type="radio" name="mode" value="screen" /><span>🖥<b>Screen only</b></span></label>
+          <label class="mode"><input type="radio" name="mode" value="cam" /><span>🙂<b>Camera only</b></span></label>
+        </div>
+
+        <div class="grid">
+          <label>Camera <select id="camSel"></select></label>
+          <label>Microphone <select id="micSel"></select></label>
+          <label>Quality
+            <select id="quality">
+              <option value="720">720p · small file</option>
+              <option value="1080" selected>1080p · recommended</option>
+              <option value="1440">1440p · sharp</option>
+              <option value="2160">4K · large file</option>
+            </select>
+          </label>
+          <label>Frame rate
+            <select id="fps"><option>24</option><option selected>30</option><option>60</option></select>
+          </label>
+          <label>Format <select id="format"></select></label>
+          <label>Countdown
+            <select id="countdown"><option value="0">None</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select>
+          </label>
+          <label>Camera bubble
+            <select id="bubbleShape"><option value="circle" selected>Circle</option><option value="rounded">Rounded</option></select>
+          </label>
+          <label>Bubble size
+            <select id="bubbleSize"><option value="200">Small</option><option value="280" selected>Medium</option><option value="380">Large</option></select>
+          </label>
+        </div>
+        <label class="chk"><input type="checkbox" id="sysAudio" checked /> Record system / tab audio (tick "Share audio" in the browser dialog)</label>
+        <label class="chk"><input type="checkbox" id="useMic" checked /> Record microphone</label>
+        <label class="chk"><input type="checkbox" id="noiseSup" checked /> Mic noise suppression &amp; echo cancellation</label>
+
+        <div class="preview-row">
+          <video id="camPreview" autoplay muted playsinline></video>
+          <div class="meter"><div id="micLevel"></div></div>
+        </div>
+
+        <button id="startBtn" class="big">● Start recording</button>
+        <p class="muted">Shortcut while this page is focused: <kbd>Alt</kbd>+<kbd>R</kbd> start/stop · <kbd>Alt</kbd>+<kbd>P</kbd> pause. The camera bubble floats above all your apps and includes Pause/Stop controls.</p>
+        <p id="err" class="err" hidden></p>
+      </section>
+
+      <!-- Recording -->
+      <section id="recording" class="panel" hidden>
+        <div class="rec-head"><span class="dot"></span><span id="recState">Recording</span> <b id="timer">00:00</b></div>
+        <div class="rec-ctrl">
+          <button id="pauseBtn">⏸ Pause</button>
+          <button id="muteBtn">🎤 Mute mic</button>
+          <button id="stopBtn" class="danger">■ Stop</button>
+        </div>
+        <p class="muted" id="recInfo"></p>
+      </section>
+
+      <!-- Result -->
+      <section id="result" class="panel" hidden>
+        <h2>Your recording</h2>
+        <video id="playback" controls playsinline></video>
+        <div class="row">
+          <input id="fileName" />
+          <button id="downloadBtn" class="primary">⬇ Download</button>
+          <button id="againBtn">● New recording</button>
+        </div>
+        <p class="muted" id="resultInfo"></p>
+      </section>
+
+      <section id="library" class="panel" hidden>
+        <h2>This session</h2>
+        <div id="list"></div>
+      </section>
+    </main>
+
+    <div id="count" class="countdown" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>

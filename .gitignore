@@ -1,0 +1,39 @@
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# Secrets: never commit real values, only a .env.example
+.env
+.env.*
+!.env.example
+
+# Logs and local state
+*.log
+npm-debug.log*
+yarn-error.log*
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+coverage/
+.coverage
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
